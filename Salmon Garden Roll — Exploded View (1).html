@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Salmon Garden Roll — Exploded View</title>
+<meta name="claude:search" content="Scroll-driven 3D sushi roll explainer. Rotate a salmon, avocado, cucumber, carrot and crab roll on a wooden chopping board, then scroll to watch the nori unroll into a sheet, the rice become a pile and each filling lie out as a strip with ingredient tags, before it all falls back together. Also called an exploded view or sushi anatomy.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&family=Yuji+Syuku&family=Barlow+Semi+Condensed:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'YukimiLocal';src:local('Yukimi Shoji'),local('YukimiShoji'),url('YukimiShoji.woff') format('woff'),url('YukimiShoji.otf') format('opentype'),url('YukimiShoji.ttf') format('truetype')}
+:root{--disp:'YukimiLocal','Yukimi Shoji','Yuji Syuku',serif;--ink:#f3e9dc;--acc:#d4452a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#0d0908;overflow-x:hidden}
+#bgd,#bgp,.chop{position:fixed}
+#bgd{inset:0;background:radial-gradient(ellipse at 52% 34%,#9a4f1f 0,#3d1f10 45%,#140b08 100%)}
+#bgp{inset:0;background:#eeece6;opacity:0}
+.chop{height:7px;border-radius:4px;background:linear-gradient(#8a6a4a,#4a3524);filter:blur(2.5px);opacity:.5}
+.c1{left:-5%;width:70%;top:17%;transform:rotate(-.6deg)}.c2{left:-5%;width:55%;top:26%;transform:rotate(-.3deg)}
+#track{height:520vh}
+#stage{position:fixed;inset:0;color:var(--ink);font-family:'Poppins',sans-serif;pointer-events:none}
+#c,#ln{position:absolute;inset:0;width:100%;height:100%}
+#c{pointer-events:auto;touch-action:pan-y;cursor:grab}
+#ln path{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:1;stroke-linecap:round}
+#ln circle{fill:var(--ink)}
+.lab{position:absolute;transform:translateY(-50%);background:#fffaf1;color:#2a1a10;border-radius:12px;padding:7px 13px;box-shadow:0 3px 12px rgba(0,0,0,.3);border:1px solid rgba(60,35,15,.2);line-height:1.25;white-space:nowrap;font-size:clamp(11px,1.1vw,15px);opacity:0}
+.lab b{display:block;font-weight:700}.lab span{display:block;font-weight:500;color:#8a4f24;font-size:.88em}
+.bn{position:absolute;left:0;top:0;background:#111;color:#fff;font-weight:800;text-transform:uppercase;border-radius:10px;padding:6px 16px;letter-spacing:.02em;font-size:clamp(13px,1.6vw,22px);border:2px solid rgba(255,255,255,.85);white-space:nowrap;opacity:0}
+#stg{position:absolute;left:3vw;top:calc(3vh + clamp(54px,6vw,84px))}
+#ttl{position:absolute;left:3vw;top:3vh;font-family:'Noto Sans JP',sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,46px);line-height:1}
+#ttl small{display:block;font-family:'Poppins',sans-serif;font-weight:500;font-size:.4em;letter-spacing:.14em;margin-top:4px}
+.top{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 5vw}
+#end{opacity:0}
+h1,h2{margin:0;font-family:var(--disp);font-weight:400;font-size:clamp(30px,5.6vw,80px);line-height:1.1;color:var(--ink)}
+h2{font-size:clamp(26px,4vw,56px)}
+.cap{display:inline-block;margin-top:12px;background:rgba(16,9,5,.72);color:#fff;border-radius:12px;padding:9px 18px;font-weight:500;font-size:clamp(12px,1.2vw,16px)}
+#tilt{position:absolute;left:50%;bottom:5.5vh;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;pointer-events:auto}
+#tilt input{width:min(220px,50vw);accent-color:#ffb36b}
+#nav{position:absolute;left:50%;bottom:2vh;transform:translateX(-50%);display:flex;gap:8px}
+#nav i{width:28px;height:3px;background:var(--ink);opacity:.3;transition:opacity .3s}#nav i.on{opacity:1}
+@media (max-width:700px){.top{top:14vh}#sec,#scale{display:none}#end h2{font-size:30px}#mat{font-size:9px}.lab{font-size:10px}#ev{bottom:6vh}}
+
+#end{position:absolute;right:4vw;bottom:7vh;text-align:right;max-width:70vw;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.bn{background:transparent!important;color:var(--ink)!important;border:1px solid currentColor!important;border-radius:3px!important;font-family:'Barlow Semi Condensed',sans-serif;font-weight:500!important;font-size:12px!important;padding:2px 8px!important;letter-spacing:.1em!important}
+.cap{background:rgba(16,9,5,.35);font-size:12px}
+.lab{background:none;border:0;box-shadow:none;padding:2px 4px;border-radius:0;color:#161616;font-family:'Barlow Semi Condensed','Noto Sans JP',sans-serif;text-transform:uppercase;font-size:clamp(11px,1.15vw,15px)}
+.lab b{font-weight:600}.lab span{color:#161616;font-family:'Noto Sans JP',sans-serif;font-size:.85em}
+.bp{position:absolute;opacity:0;color:#161616;font-family:'Barlow Semi Condensed','Noto Sans JP',sans-serif}
+#mat{right:2vw;top:2.5vh;border:1px solid rgba(0,0,0,.35);padding:5px 9px;font-size:10px;line-height:1.35;color:#555}
+#ev{left:50%;bottom:4.5vh;transform:translateX(-50%);text-align:center;font-size:17px;font-weight:600;line-height:1.25;white-space:nowrap}
+#ev u{text-underline-offset:4px}
+#sec{left:2vw;bottom:2vh;width:clamp(260px,min(29vw,54vh),430px)}
+#scale{right:3vw;bottom:5vh;font-size:11px;display:flex;align-items:center;gap:8px}
+#scale i{width:110px;height:7px;border:solid #161616;border-width:0 1px;background:linear-gradient(#161616,#161616) center/100% 1px no-repeat}
+#ln path.axis{stroke:#333;stroke-width:1;stroke-dasharray:6 5}
+#mat table{border-collapse:collapse;margin-top:2px}#mat td,#mat th{padding:0 0 0 9px;text-align:right;font-weight:400}#mat td:first-child{padding:0;text-align:left}#mat .t td{border-top:1px solid rgba(0,0,0,.3);font-weight:600}
+</style>
+</head>
+<body>
+<div id="bgd"></div><div id="bgp"></div>
+<div id="track"></div>
+<div id="stage">
+<canvas id="c"></canvas><svg id="ln"></svg><div id="labs"></div>
+<div id="ttl">[巻き寿司]<small>(SUSHI ROLL)</small></div>
+<div id="stg"><div class="bn">1. The roll</div><div class="bn">2. Ingredients</div><div class="bn">3. Roll &amp; cut</div></div>
+<div id="hero" class="top"><h1>Salmon Garden Roll</h1><div class="cap">Drag to rotate · scroll to take it apart ↓</div></div>
+<div id="end"><h2>Roll tightly. Cut. Enjoy.</h2>
+</div>
+<div id="mat" class="bp"><b>MACROS</b> · full batch, approx.<table>
+<tr><th></th><th>kcal</th><th>P</th><th>C</th><th>F</th></tr>
+<tr><td>Sushi rice, 2 cups dry</td><td>1430</td><td>26g</td><td>316g</td><td>2g</td></tr>
+<tr><td>Salmon, 200 g</td><td>415</td><td>41g</td><td>0g</td><td>27g</td></tr>
+<tr><td>Avocado, 1 large</td><td>320</td><td>4g</td><td>17g</td><td>29g</td></tr>
+<tr><td>Cucumber, 1 large</td><td>45</td><td>2g</td><td>11g</td><td>0g</td></tr>
+<tr><td>Carrot, 1 large</td><td>30</td><td>1g</td><td>7g</td><td>0g</td></tr>
+<tr><td>Nori, 5 sheets</td><td>25</td><td>4g</td><td>4g</td><td>0g</td></tr>
+<tr class="t"><td>Total</td><td>2265</td><td>78g</td><td>355g</td><td>58g</td></tr>
+<tr><td>Crab, 100 g (optional)</td><td>+95</td><td>+8g</td><td>+15g</td><td>+0g</td></tr></table></div><div id="ev" class="bp"><u>EXPLODED VIEW</u></div><svg id="sec" class="bp" viewBox="0 0 300 200" font-size="11" fill="#161616"><circle cx="85" cy="90" r="62" fill="#1f5c38" stroke="#161616"/><circle cx="85" cy="90" r="56" fill="#fffaf0" stroke="#161616"/><rect x="62" y="68" width="26" height="24" rx="3" fill="#ff5a1f"/><rect x="90" y="70" width="22" height="20" rx="8" fill="#a6d62b"/><rect x="60" y="95" width="22" height="18" rx="3" fill="#9fe06a" stroke="#1f8a2e" stroke-width="3"/><circle cx="92" cy="104" r="8" fill="#ff7a00"/><rect x="101" y="94" width="18" height="17" rx="3" fill="#fff" stroke="#e8261a" stroke-width="3"/><path d="M85 14V26M85 154V166M85 16H70M85 164H70" stroke="#161616" fill="none"/><text x="60" y="19" text-anchor="start">A'</text><text x="60" y="168" text-anchor="start">A'</text><path d="M140 68L175 45H185M106 80L185 80M130 115L185 120" stroke="#161616" fill="none"/><text x="188" y="44" text-anchor="start">NORI WRAP</text><text x="188" y="79" text-anchor="start">FILLINGS</text><text x="188" y="119" text-anchor="start">RICE GRAINS</text><g font-size="13" font-weight="600"><text x="85" y="184" text-anchor="middle"><tspan text-decoration="underline">SECTION A-A'</tspan></text></g></svg><div id="scale" class="bp">SCALE / 縮尺: NOT TO SCALE<i></i></div>
+<div id="tilt"><label for="t">Tilt</label><input id="t" type="range" min="8" max="85" value="30"></div>
+<div id="nav"><i></i><i></i><i></i></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),PI=Math.PI;
+const sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},eoc=t=>1-Math.pow(1-t,3),lp=(a,b,t)=>a+(b-a)*t;
+const bounce=t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375};
+
+const cvs=$('#c'),R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,alpha:true});
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,120);
+S.add(new THREE.HemisphereLight(0xffffff,0x8a6a55,.56));
+const key=new THREE.DirectionalLight(0xfff0dc,.82);key.position.set(-5,11,6);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+Object.assign(key.shadow.camera,{left:-9,right:9,top:12,bottom:-8,near:1,far:40});key.shadow.camera.updateProjectionMatrix();key.shadow.bias=-.0002;key.shadow.radius=3;S.add(key);
+const rim=new THREE.PointLight(0xffc090,.25,40);rim.position.set(4,5,-6);S.add(rim);
+
+const M=(c,r=.6,x={})=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r},x));m.color.convertSRGBToLinear();return m};
+const mesh=(geo,mat,p,s=[1,1,1])=>{const m=new THREE.Mesh(geo,mat);m.position.set(...p);m.scale.set(...s);m.castShadow=m.receiveShadow=true;return m};
+const sph=new THREE.SphereGeometry(1,12,9),Hs=1.03,DS=THREE.DoubleSide;
+
+// food textures, painted once
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function tex(w,h,draw,lin){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);if(!lin)t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+const fill=(x,w,h,c)=>{x.fillStyle=c;x.fillRect(0,0,w,h)};
+const grad=(x,w,h,st,vert)=>{const g=x.createLinearGradient(0,0,vert?0:w,vert?h:0);st.forEach((c,i)=>g.addColorStop(i/(st.length-1),c));fill(x,w,h,g)};
+function mottle(x,w,h,cols,n,r0,r1){for(let i=0;i<n;i++){const px=rnd(0,w),py=rnd(0,h),rr=rnd(r0,r1),c=cols[i%cols.length],g=x.createRadialGradient(px,py,0,px,py,rr);g.addColorStop(0,c);g.addColorStop(1,c.replace(/[\d.]+\)$/,'0)'));x.fillStyle=g;x.fillRect(px-rr,py-rr,2*rr,2*rr)}}
+function strokes(x,w,h,col,n,len,wd,ang,jit){x.strokeStyle=col;for(let i=0;i<n;i++){const px=rnd(0,w),py=rnd(0,h),a=ang+rnd(-jit,jit),l=rnd(.3,1)*len;x.lineWidth=rnd(.4,1)*wd;x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(a)*l/2+rnd(-4,4),py+Math.sin(a)*l/2+rnd(-4,4),px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}}
+
+const salmonDraw=(n,rise)=>(x,w,h)=>{grad(x,w,h,['#f4581a','#ff7428','#fb6420','#ee4c14']);mottle(x,w,h,['rgba(255,150,80,.45)','rgba(214,60,10,.35)'],90,10,60);
+for(let i=-1;i<n;i++){const y=(i+rnd(.25,.75))*h/n;[[13,.18],[6,.55],[2,.9]].forEach(a=>{x.strokeStyle='rgba(255,224,200,'+a[1]+')';x.lineWidth=a[0]*rnd(.7,1.2);x.beginPath();x.moveTo(-10,y);x.bezierCurveTo(w*.3,y+rise*.15,w*.65,y+rise*.6,w+10,y+rise);x.stroke()})}
+strokes(x,w,h,'rgba(255,205,170,.22)',260,26,1.5,.2,.2)};
+const salmonSide=tex(256,512,salmonDraw(11,52)),salmonEnd=tex(256,256,salmonDraw(5,70));
+const avoCols=['#f6ee9c','#e4e66a','#b5d22c','#6d9c10','#2f5a08'];
+const avoX=tex(256,512,(x,w,h)=>{grad(x,w,h,avoCols);mottle(x,w,h,['rgba(255,250,190,.18)','rgba(120,160,20,.12)'],70,20,70)});
+const avoXr=tex(256,512,(x,w,h)=>{grad(x,w,h,avoCols.slice().reverse());mottle(x,w,h,['rgba(255,250,190,.18)','rgba(120,160,20,.12)'],70,20,70)});
+const avoEnd=tex(256,256,(x,w,h)=>{grad(x,w,h,avoCols.slice().reverse(),true);mottle(x,w,h,['rgba(255,250,190,.2)'],30,20,60)});
+const avoFront=tex(256,512,(x,w,h)=>{grad(x,w,h,['#8fb418','#d6e456','#eae87a','#a9c92a']);mottle(x,w,h,['rgba(255,252,200,.3)','rgba(150,185,30,.16)'],80,20,80)});
+const skinDraw=(base,dot)=>(x,w,h)=>{fill(x,w,h,base);mottle(x,w,h,['rgba(10,40,5,.6)','rgba(90,140,30,.4)'],200,4,22);for(let i=0;i<500;i++){x.fillStyle=dot;x.beginPath();x.arc(rnd(0,w),rnd(0,h),rnd(.5,2),0,7);x.fill()}};
+const avoSkin=tex(128,512,skinDraw('#254a0a','rgba(120,150,40,.5)')),cuSkin=tex(128,512,skinDraw('#14701c','rgba(190,235,130,.6)'));
+const cuFlesh=tex(256,512,(x,w,h)=>{grad(x,w,h,['#86c83c','#cdee8e','#e6f8bc','#cdee8e','#86c83c']);mottle(x,w,h,['rgba(245,255,215,.5)','rgba(140,200,70,.25)'],90,10,45);
+for(let i=0;i<80;i++){const px=w/2+rnd(-55,55),py=rnd(0,h);x.fillStyle='rgba(250,252,215,.95)';x.strokeStyle='rgba(120,170,60,.6)';x.lineWidth=2;x.beginPath();x.ellipse(px,py,rnd(7,11),rnd(3,5),rnd(-.5,.5),0,7);x.fill();x.stroke()}strokes(x,w,h,'rgba(255,255,235,.4)',150,40,1.5,1.57,.15)});
+const carrotT=tex(128,512,(x,w,h)=>{grad(x,w,h,['#f26400','#ff8a10','#ff7700','#ec5c00']);strokes(x,w,h,'rgba(255,190,90,.55)',220,90,2.5,1.57,.06);strokes(x,w,h,'rgba(190,60,0,.35)',120,60,2,1.57,.08)});
+const crabW=tex(128,512,(x,w,h)=>{fill(x,w,h,'#fdf3ea');strokes(x,w,h,'rgba(215,185,165,.55)',260,110,2,1.57,.05);strokes(x,w,h,'rgba(255,255,255,.9)',120,90,2.5,1.57,.05)});
+const crabR=tex(128,512,(x,w,h)=>{grad(x,w,h,['#f0300e','#ff5326','#e3210a']);strokes(x,w,h,'rgba(255,170,130,.45)',220,80,2,1.57,.07)});
+
+const noriDraw=(x,w,h)=>{fill(x,w,h,'#163d22');mottle(x,w,h,['rgba(44,110,54,.55)','rgba(5,22,10,.7)','rgba(70,120,40,.35)','rgba(10,48,30,.6)'],520,8,46);
+strokes(x,w,h,'rgba(120,190,96,.42)',1700,30,2.2,0,3.14);strokes(x,w,h,'rgba(3,15,6,.55)',1100,20,2.2,0,3.14);
+for(let i=0;i<900;i++){x.fillStyle=i%5?'rgba(2,10,4,.55)':'rgba(150,200,110,.35)';x.fillRect(rnd(0,w),rnd(0,h),rnd(1,3),rnd(1,3))}};
+const nt=tex(512,512,noriDraw);
+const noriMat=M(0xffffff,.46,{side:DS,map:nt,bumpMap:nt,bumpScale:.06,metalness:.08,emissive:0x020a04});
+const riceMat=M(0xc9c0ad,.55,{side:DS,emissive:0x0c0b09}),grMat=M(0xe6e1d5,.3,{emissive:0x050504});
+
+// nori: wraps the roll, unrolls into a flat sheet (m: 0 = wrapped, 1 = flat)
+function noriBuild(par){
+const nU=128,nV=16,P3=new Float32Array((nU+1)*(nV+1)*3),uv=[],ix=[];
+for(let j=0;j<=nV;j++)for(let i=0;i<=nU;i++){uv.push(i/nU*3,j/nV)}
+for(let j=0;j<nV;j++)for(let i=0;i<nU;i++){const a=j*(nU+1)+i,b=a+1,c=a+nU+1,d=c+1;ix.push(a,c,b,b,c,d)}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(P3,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);
+const g=new THREE.Group();par.add(g);const m=new THREE.Mesh(geo,noriMat);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);
+const lip=rimRing();g.add(lip);
+function set(t){const k=Math.max(1-t,.002),rho=1/k,Hh=lp(1.08,3.4,t);let n=0;lip.visible=t<.02;
+for(let j=0;j<=nV;j++){const v=j/nV,y=lp(.54,.5,t)+(v-.5)*Hh;for(let i=0;i<=nU;i++){const u=i/nU,sp=(u-.5)*2*PI;
+const wr=.007*Math.sin(u*190+v*9)*Math.sin(v*23+u*61)+.006*Math.sin(u*83-v*37);
+P3[n++]=rho*Math.sin(k*sp);P3[n++]=y;P3[n++]=rho*(Math.cos(k*sp)-1)+(1-t)+wr+t*.03*Math.sin(u*31+v*5)*Math.sin(u*7+1)}}
+geo.attributes.position.needsUpdate=true;geo.computeVertexNormals()}
+set(0);return{g,set}}
+function rimRing(){const m=mesh(new THREE.TorusGeometry(.985,.018,8,96),noriMat,[0,1.075,0]);m.rotation.x=PI/2;return m}
+
+// fillings are placed K times wider than the base layout; rice is kept out of their footprints
+const K=1.15;
+const HOLES=[[-.11,.33,-.15,.11],[.1,.31,.245,.375],[.34,.49,-.23,.23],[-.53,-.09,.02,.25],[-.18,.18,-.45,-.2]].map(a=>a.map(v=>v*K));
+const open_=(x,z)=>!HOLES.some(h=>x>h[0]-.012&&x<h[1]+.012&&z>h[2]-.012&&z<h[3]+.012);
+
+// rice: packed grains, becomes a pile (m: 0 = in the roll, 1 = pile)
+const grainGeo=new THREE.SphereGeometry(1,10,7);
+{const q=grainGeo.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i);q.setY(i,q.getY(i)*(1+.16*x));q.setZ(i,q.getZ(i)*(1+.16*x))}grainGeo.computeVertexNormals()}
+const TINT=[0xfffdf6,0xfffaf0,0xf8f1e0,0xfffefb,0xf1ecdf,0xfbf3df].map(c=>new THREE.Color(c).convertSRGBToLinear());
+function riceBuild(par,N,anim){
+const g=new THREE.Group();par.add(g);
+const core=mesh(new THREE.CylinderGeometry(.955,.955,1,48),riceMat,[0,.5,0]);g.add(core);
+const im=new THREE.InstancedMesh(grainGeo,grMat,N);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;g.add(im);
+let dome;if(anim){dome=mesh(new THREE.SphereGeometry(1,28,14,0,6.2832,0,PI/2),riceMat,[0,0,0],[.01,.01,.01]);g.add(dome)}
+const A=[],Bp=[],Q=[],D=[],SC=[],e=new THREE.Euler(),half=N/2;let j=0;
+for(let i=0;i<N;i++){let x,z,tries=0;const layer=i<half?0:1;
+do{const rr=.925*Math.sqrt(((j%half)+rnd(0,1))/half),th=j*2.39996+layer*1.1+rnd(-.12,.12);x=Math.cos(th)*rr;z=Math.sin(th)*rr;j++}while(!open_(x,z)&&++tries<40);
+A.push(new THREE.Vector3(x,(layer?1.028:.995)+rnd(-.008,.012),z));
+const th=rnd(0,6.283),c=(i+.5)/N,ph=i*2.39996,sn=Math.sqrt(1-c*c),k=rnd(.9,1.02);
+Bp.push(new THREE.Vector3(1.22*sn*Math.cos(ph)*k,.78*c*k,1.22*sn*Math.sin(ph)*k));
+Q.push(new THREE.Quaternion().setFromEuler(e.set(rnd(-.35,.35),th,rnd(-.35,.35))));D.push(Math.random());
+const sz=rnd(.85,1.12);SC.push(new THREE.Vector3(.078*sz,.038*sz,.043*sz));im.setColorAt(i,TINT[Math.random()*TINT.length|0])}
+const p=new THREE.Vector3(),mt=new THREE.Matrix4();let last=-1;
+function set(t){if(Math.abs(t-last)<.0015)return;last=t;
+for(let i=0;i<N;i++){const q=clamp((t-D[i]*.45)/.55),e2=q*q*(3-2*q);p.lerpVectors(A[i],Bp[i],e2);p.y+=Math.sin(q*PI)*.4;mt.compose(p,Q[i],SC[i]);im.setMatrixAt(i,mt)}
+im.instanceMatrix.needsUpdate=true;const mm=sm(0,1,t);core.scale.set(1-mm,1,1-mm);core.visible=mm<.99;
+if(dome){dome.scale.set(1.19*mm+.001,.75*mm+.001,1.19*mm+.001)}}
+set(0);return{g,set}}
+
+// fillings: rounded, slightly irregular cuts with their own textures
+function soft(w,h,d,rad){const geo=new THREE.BoxGeometry(w,h,d,8,20,8),q=geo.attributes.position,nm=geo.attributes.normal,v=new THREE.Vector3(),c=new THREE.Vector3(),I=[w/2-rad,h/2-rad,d/2-rad];
+for(let i=0;i<q.count;i++){v.fromBufferAttribute(q,i);c.set(clamp(v.x,-I[0],I[0]),clamp(v.y,-I[1],I[1]),clamp(v.z,-I[2],I[2]));v.sub(c).normalize();nm.setXYZ(i,v.x,v.y,v.z);c.addScaledVector(v,rad);
+const wob=1+.035*Math.sin(c.y*11+c.x*23)*Math.cos(c.y*7+c.z*19);q.setXYZ(i,c.x*wob,c.y,c.z*wob)}return geo}
+const FM=(map,r,glow)=>M(0xffffff,r,{map,emissive:0xffffff,emissiveMap:map,emissiveIntensity:glow===undefined?.09:glow});
+const BASE={salmon:[.1*K,.5,-.02*K],crab:[.2*K,.5,.31*K],carrot:[.4*K,.5,.02*K],avocado:[-.3*K,.5,.14*K],cucumber:[0,.5,-.32*K]};
+const H=1.12;
+const bit=(g,w,d,mats,x,z,rad,h=H)=>g.add(mesh(soft(w*K,h,d*K,Math.min(rad,w*K*.45,d*K*.45)),mats,[x*K,(h-H)/2,z*K])).children.at(-1).receiveShadow=false;
+const six=(sx,sxr,end,fr)=>[sx,sxr||sx,end,end,fr||sx,fr||sx];
+function fills(par){const F={};
+for(const k in BASE){const g=new THREE.Group();g.position.set(...BASE[k]);par.add(g);F[k]=g}
+const sa=FM(salmonSide,.28),se=FM(salmonEnd,.28);
+bit(F.salmon,.225,.26,six(sa,null,se),-.1,0,.035);bit(F.salmon,.225,.26,six(sa,null,se),.12,0,.035,H-.012);
+const av=six(FM(avoX,.36),FM(avoXr,.36),FM(avoEnd,.36),FM(avoFront,.36)),as_=FM(avoSkin,.5,.04);
+[-.12,.1].forEach((x,i)=>{bit(F.avocado,.215,.2,av,x,0,.06,H-i*.015);bit(F.avocado,.2,.028,as_,x,-.104,.012,H-.03-i*.015)});
+const cf=FM(cuFlesh,.3),ck=FM(cuSkin,.35,.05);
+[-.06,.07].forEach(z=>{bit(F.cucumber,.34,.1,cf,0,z,.022);bit(F.cucumber,.34,.024,ck,0,z-.056,.01,H-.008)});
+const ca=FM(carrotT,.42);[[0,-.2],[.045,-.07],[-.02,.06],[.035,.18]].forEach((a,i)=>bit(F.carrot,.082,.082,ca,a[0],a[1],.022,H-i%2*.02));
+bit(F.crab,.2,.13,FM(crabW,.45),0,0,.045);bit(F.crab,.028,.1,FM(crabR,.4),.105,-.015,.012);
+return F}
+
+// wooden chopping board + sliced pieces
+const wc=document.createElement('canvas');wc.width=512;wc.height=256;const wx=wc.getContext('2d');wx.fillStyle='#e09a48';wx.fillRect(0,0,512,256);
+for(let i=0;i<150;i++){wx.strokeStyle='rgba('+(i%2?'90,55,25':'235,195,140')+','+(.05+Math.random()*.12)+')';wx.lineWidth=1+Math.random()*3;wx.beginPath();const y=Math.random()*256;wx.moveTo(0,y);wx.bezierCurveTo(150,y+Math.random()*16-8,350,y+Math.random()*16-8,512,y+Math.random()*10-5);wx.stroke()}
+const wt=new THREE.CanvasTexture(wc);wt.encoding=THREE.sRGBEncoding;
+const B=new THREE.Group();S.add(B);
+B.add(mesh(new THREE.BoxGeometry(9.6,.6,6.2),M(0xffffff,.6,{map:wt}),[0,-.3,0]));
+[[-2.5,.5],[2.5,.6],[-1.2,-1.8],[1.3,-1.9],[-3.7,-1.3],[3.7,-1.2]].forEach(a=>{const g=new THREE.Group();g.position.set(a[0],0,a[1]);g.rotation.y=Math.random()*6.3;B.add(g);
+{const cg=new THREE.CylinderGeometry(1,1,1.08,128,16,true),q=cg.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),t=Math.atan2(x,z),w=1+.007*Math.sin(t*30+y*9)*Math.sin(y*23+t*10)+.006*Math.sin(t*13-y*37);q.setX(i,x*w);q.setZ(i,z*w)}cg.computeVertexNormals();g.add(mesh(cg,noriMat,[0,.54,0]))}g.add(rimRing());riceBuild(g,1300,false);fills(g)});
+
+// hero piece (the one that explodes)
+const HG=new THREE.Group();HG.position.set(0,0,.3);S.add(HG);
+const NR=noriBuild(HG),RC=riceBuild(HG,2600,true),F=fills(HG);
+
+const ST=(k,n,q,y,z,s,ry)=>({k,n,q,g:F[k],b:BASE[k],E:[0,y,z],s,ry,a:[0,s=='R'?-.52:.52,0],kind:'s'});
+const P=[ST('salmon','Topping: Salmon','サーモン',7,.4,'R',.1),ST('crab','Crab stick (optional)','カニカマ (任意)',5.9,-.4,'L',-.1),ST('carrot','Carrot julienne','にんじん (千切り)',4.8,.4,'R',.1),
+ST('avocado','Avocado slices','アボカド',3.7,-.4,'L',-.1),ST('cucumber','Cucumber strips','きゅうり',2.6,.4,'R',.1),
+{k:'rice',n:'Shari (sushi rice)',q:'シャリ (酢飯)',g:RC.g,b:[0,0,0],E:[0,1.1,0],s:'L',a:[-1.15,.3,0],ry:0,kind:'r'},
+{k:'nori',n:'Nori sheet',q:'海苔',g:NR.g,b:[0,0,0],E:[0,-1.2,-.6],s:'R',a:[3.14,.5,0],ry:0,kind:'n'}];
+P.forEach((p,i)=>{p.de=i*.07;p.df=(6-i)*.07});
+
+const svg=$('#ln'),labs=$('#labs'),NS='http://www.w3.org/2000/svg';
+P.forEach((l,i)=>{l.v=new THREE.Vector3(...l.a);l.el=document.createElement('div');l.el.className='lab';
+l.el.innerHTML='<b>'+l.n+'</b><span>'+l.q+'</span>';labs.appendChild(l.el);l.dy=i%2?-16:16;
+l.p=document.createElementNS(NS,'path');l.p.setAttribute('pathLength',1);svg.appendChild(l.p);l.c=document.createElementNS(NS,'circle');svg.appendChild(l.c)});
+
+let W,HT,pt=0,ps=0,az=.45,el=.52,tAz=az,tEl=el,drag=false,lx=0,ly=0,lastI=-1e9,env=0;
+const tilt=$('#t');
+function size(){W=innerWidth;HT=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,HT,false);C.aspect=W/HT;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+addEventListener('scroll',()=>{pt=clamp(scrollY/(document.documentElement.scrollHeight-innerHeight))},{passive:true});
+cvs.addEventListener('pointerdown',e=>{if(ps>.08)return;drag=true;lx=e.clientX;ly=e.clientY;lastI=performance.now();cvs.setPointerCapture(e.pointerId)});
+addEventListener('pointermove',e=>{if(!drag)return;tAz-=(e.clientX-lx)*.008;if(e.pointerType!='touch')tEl=clamp(tEl+(e.clientY-ly)*.006,.14,1.48);lx=e.clientX;ly=e.clientY;lastI=performance.now()});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>drag=false));
+tilt.oninput=()=>{tEl=tilt.value*PI/180;lastI=performance.now()};
+
+const axis=document.createElementNS(NS,'path');axis.setAttribute('class','axis');svg.appendChild(axis);const bps=document.querySelectorAll('.bp'),mat=$('#mat'),v2=new THREE.Vector3();
+const tg=new THREE.Vector3(),v=new THREE.Vector3(),navs=document.querySelectorAll('#nav i'),bn=document.querySelectorAll('.bn'),hero=$('#hero'),end=$('#end'),tl=$('#tilt'),bgp=$('#bgp'),chops=document.querySelectorAll('.chop');
+const dk=[243,233,220],pk=[26,23,20];
+function frame(t){
+requestAnimationFrame(frame);
+ps+=(pt-ps)*.08;const p=ps;
+if(!drag&&p<.03&&t-lastI>2500)tAz+=.0015;
+az+=(tAz-az)*.12;el+=(tEl-el)*.12;if(document.activeElement!==tilt)tilt.value=el*180/PI;
+const tt=clamp((p-.1)/.25),ct=clamp((p-.62)/.25),hold=sm(.3,.4,p)*(1-sm(.56,.62,p));
+env+=(hold-env)*.05;
+P.forEach((q,i)=>{const s=p<.5?eoc(clamp((tt-q.de)/.55)):1-bounce(clamp((ct-q.df)/.55));
+const h=p<.5?s:1-sm(0,1,clamp((ct-q.df)/.2)),bob=Math.sin(t*.0009+i*1.3)*.045*env*Math.min(s,1),g=q.g;
+g.position.set(lp(q.b[0],q.E[0],h),lp(q.b[1],q.E[1],s)+bob,lp(q.b[2],q.E[2],h));
+g.scale.x=g.scale.z=q.kind=='r'?lp(1,1.3,Math.min(s,1)):1;
+if(q.kind=='s'){const m=sm(.2,.7,s);g.scale.y=lp(1,3.4,m);g.rotation.set(0,q.ry*h,m*PI/2);g.children.forEach(c=>c.castShadow=s<.25)}
+else if(q.kind=='r')RC.set(sm(.05,.6,s));else{const m=sm(.1,.6,s);NR.set(m);g.rotation.x=-PI/2*m;g.position.y+=.5*m;g.position.z+=.5*m}});
+B.visible=sm(.1,.3,p)*(1-sm(.72,.86,p))<.6;B.position.y=-14*(p<.5?sm(0,1,clamp(tt/.6)):1-sm(0,1,clamp(ct/.3)));
+
+const c=sm(.1,.35,p)*(1-sm(.62,.87,p)),as=W/HT,fh=Math.max(1,1.55/as),fe=Math.max(1,1.2/as);
+const wa=((az+PI)%(2*PI)+2*PI)%(2*PI)-PI,ea=lp(el,.42,c),aa=lp(wa,.25,c),r=lp(11.5*fh,22*fe,c);
+tg.set(0,lp(.6,1.8,c),0);
+C.position.set(tg.x+r*Math.cos(ea)*Math.sin(aa),tg.y+r*Math.sin(ea),tg.z+r*Math.cos(ea)*Math.cos(aa));C.lookAt(tg);
+S.updateMatrixWorld(true);
+
+const pa=sm(.08,.28,p)*(1-sm(.66,.88,p));
+bgp.style.opacity=pa;chops.forEach(e=>e.style.opacity=.5*(1-pa));
+document.documentElement.style.setProperty('--ink','rgb('+dk.map((d,i)=>Math.round(d+(pk[i]-d)*pa)).join()+')');
+const a1=1-sm(.07,.13,p),a2=sm(.26,.36,p)*(1-sm(.56,.64,p)),a3=sm(.9,.97,p);
+hero.style.opacity=a1;end.style.opacity=a3;tl.style.opacity=a1;tl.style.visibility=a1>.02?'visible':'hidden';cvs.style.cursor=p<.08?'grab':'default';
+[a1,sm(.1,.2,p)*(1-sm(.6,.68,p)),sm(.78,.9,p)].forEach((a,i)=>bn[i].style.opacity=a*.55);
+navs.forEach((n,i)=>n.classList.toggle('on',i==(p<.18?0:p<.78?1:2)));
+
+bps.forEach(e=>e.style.opacity=a2);
+v.set(0,8.6,.3).project(C);v2.set(0,-.9,.3).project(C);
+axis.setAttribute('d','M'+(v.x+1)/2*W+' '+(1-v.y)/2*HT+'L'+(v2.x+1)/2*W+' '+(1-v2.y)/2*HT);axis.style.opacity=a2*.12;
+const floor=mat.offsetTop+mat.offsetHeight+22;
+const sc=Math.min(1,W/900);
+P.forEach(l=>{v.copy(l.v);l.g.localToWorld(v);v.project(C);
+const ax=(v.x+1)/2*W,ay=(1-v.y)/2*HT,ly2=Math.max(ay+l.dy*sc,l.s=='R'?floor:$('#stg').offsetTop+62),e=l.el.style,w=l.el.offsetWidth,m=W*.03;
+e.top=ly2+'px';e.opacity=a2;e[l.s=='L'?'left':'right']=m+'px';
+const ex=l.s=='L'?m+w:W-m-w;
+l.p.setAttribute('d','M'+ex+' '+ly2+'L'+(ex+(l.s=='L'?24:-24))+' '+ly2+'L'+ax+' '+ay);l.p.style.strokeDashoffset=1-a2;
+l.c.setAttribute('cx',ax);l.c.setAttribute('cy',ay);l.c.setAttribute('r',2.5*a2)});
+R.render(S,C)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
